@@ -5,7 +5,7 @@
 }
 
 .lead-section {
-  background-image: url('/image (1).jpg');
+  background-image: url('/88.png');
   background-size: cover;
   background-position: center;
   min-height: 100vh;
@@ -22,7 +22,7 @@
 
 @media (max-width: 768px) {
   .lead-section {
-    background-image: url('/555.jpg');
+    background-image: url('/888.png');
     background-size: cover;
     background-position: center;
     justify-content: center;
@@ -48,7 +48,7 @@
   padding: 32px;
   border-radius: 16px;
 
-  background: rgba(78, 82, 92, 0.145);
+  background: rgba(78, 82, 92, 0.074);
 
   backdrop-filter: blur(20px);
 

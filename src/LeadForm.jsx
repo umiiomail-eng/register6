@@ -145,7 +145,7 @@ function LeadForm() {
   const [widgetKey, setWidgetKey] = useState(0);
   const [turnstileToken, setTurnstileToken] = useState("");
 
-  const SCRIPT_URL = "https://lead-for-api3.umiiomail.workers.dev/";
+  const SCRIPT_URL = "https://lead-for-api6.umiiomail.workers.dev/";
 
   const validateField = (name, value) => {
     let error = "";
