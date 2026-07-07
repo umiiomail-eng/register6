@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+* {
+  font-family: 'Tajawal', sans-serif;
+}
+
+.lead-section {
+  background-image: url('/image (1).jpg');
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 27px 5% 27px 27px;
+}
+
+.overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .lead-section {
+    background-image: url('/555.jpg');
+    background-size: cover;
+    background-position: center;
+    justify-content: center;
+    padding: 27px 16px;
+
+  }
+
+  .form-card {
+
+    margin: 0 auto;
+    transform: scale(0.95);
+    transform-origin: center;
+    /* ← وسط على الموبايل */
+  }
+}
+
+.form-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+  padding: 32px;
+  border-radius: 16px;
+
+  background: rgba(78, 82, 92, 0.145);
+
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(55, 165, 255, 0.6);
+}
+
+
+.form-card h1 {
+  color: white;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.form-card p {
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ===== Labels ===== */
+.form-card label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: -6px;
+}
+
+/* ===== Inputs ===== */
+.form-card input,
+.form-card textarea {
+  padding: 12px;
+  border: 1px solid rgba(129, 195, 250, 0.6);
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  font-size: 14px;
+  font-family: 'Tajawal', sans-serif;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.form-card input:focus,
+.form-card textarea:focus {
+  border-color: rgba(180, 188, 205, 0.9);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.form-card input::placeholder,
+.form-card textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.form-card textarea {
+  resize: none;
+}
+
+/* ===== الزر ===== */
+.form-card button[type="submit"] {
+  margin-top: 10px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Tajawal', sans-serif;
+  letter-spacing: 0.5px;
+  color: white;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
+  box-shadow:
+    0 4px 15px rgba(37, 99, 235, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.form-card button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 25px rgba(37, 99, 235, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #60a5fa 100%);
+}
+
+.form-card button[type="submit"]:active:not(:disabled) {
+  transform: translateY(0px);
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+}
+
+.form-card button[type="submit"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== أيقونة الإرسال ===== */
+.btn-icon {
+  font-size: 16px;
+  transition: transform 0.3s;
+}
+
+.form-card button[type="submit"]:hover:not(:disabled) .btn-icon {
+  transform: translateX(-4px);
+}
+
+/* ===== رسائل النجاح والخطأ ===== */
+.success-msg {
+  text-align: center;
+  color: #86efac;
+  font-size: 13px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(134, 239, 172, 0.08);
+  border: 1px solid rgba(134, 239, 172, 0.2);
+}
+
+.error-msg {
+  text-align: center;
+  color: #fca5a5;
+  font-size: 13px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(252, 165, 165, 0.08);
+  border: 1px solid rgba(252, 165, 165, 0.2);
+}
+
+/* ===== خطأ الحقل ===== */
+.error {
+  display: block;
+  color: #ff8a8a;
+  font-size: 12px;
+  margin-top: -6px;
+  margin-bottom: 2px;
+  text-align: right;
+}
+
+/* ===== عداد الملاحظات ===== */
+.counter {
+  text-align: left;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+  margin-top: -6px;
+}
+
+/* ===== Wrapper الحقل مع الأيقونة ===== */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input,
+.textarea-wrapper textarea {
+  width: 100%;
+  padding-right: 42px;
+}
+
+.input-icon {
+  position: absolute;
+  right: 12px;
+  color: #ffffff;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.input-icon--top {
+  top: 14px;
+  align-self: flex-start;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: white !important;
+  -webkit-box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.06) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
