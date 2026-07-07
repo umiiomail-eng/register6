@@ -66,7 +66,7 @@ function LeadForm() {
     }
   }, []);
 
-    // كشف نوع المتصفح
+  // كشف نوع المتصفح
   useEffect(() => {
     try {
       const ua = navigator.userAgent;
@@ -94,7 +94,7 @@ function LeadForm() {
     }
   }, []);
 
-    // كشف نظام التشغيل
+  // كشف نظام التشغيل
   useEffect(() => {
     try {
       const ua = navigator.userAgent;
@@ -115,12 +115,12 @@ function LeadForm() {
     }
   }, []);
 
-    // استخراج مصدر الزائر (Source)
+  // استخراج مصدر الزائر (Source)
   useEffect(() => {
     try {
       const urlParams = new URLSearchParams(window.location.search);
       const utmSource = urlParams.get('utm_source');
-      
+
       let source = "direct"; // الافتراضي
 
       if (utmSource) {
@@ -321,12 +321,20 @@ function LeadForm() {
             onChange={(e) => setHoneypot(e.target.value)}
             tabIndex={-1} autoComplete="off"
             style={{ display: "none" }} aria-hidden="true" />
-
-          <Turnstile
-            key={widgetKey}
-            siteKey="0x4AAAAAADkmRR7dii5qICxc"
-            onSuccess={(token) => { setTurnstileToken(token); }}
-          />
+          {/* Turnstile */}
+          <div className="turnstile-wrapper">
+            <Turnstile
+              key={widgetKey}
+              siteKey="0x4AAAAAADkmRR7dii5qICxc"
+              onSuccess={(token) => setTurnstileToken(token)}
+              options={{
+                theme: "light",
+                language: "ar",
+                size: "normal",
+                appearance: "interaction-only",   // أنظف شكل
+              }}
+            />
+          </div>
 
           <button type="submit" disabled={isSubmitting || !isFormValid() || !turnstileToken}>
             <span>{isSubmitting ? "جاري الإرسال..." : "إرسال الطلب"}</span>

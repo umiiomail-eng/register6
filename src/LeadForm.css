@@ -237,3 +237,33 @@ textarea:-webkit-autofill {
   -webkit-box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.06) inset !important;
   transition: background-color 5000s ease-in-out 0s;
 }
+
+/* ==================== TURNSTILE FIX ==================== */
+.turnstile-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 18px 0 8px 0;
+  padding: 0 12px;           /* بادينغ من اليمين واليسار */
+  box-sizing: border-box;
+}
+
+.turnstile-wrapper .cf-turnstile {
+  display: flex;
+  justify-content: center;
+}
+
+/* تصميم خاص للموبايل */
+@media (max-width: 768px) {
+  .turnstile-wrapper {
+    padding: 0 8px;
+    margin: 15px 0 10px 0;
+  }
+
+  /* نجعل الـ Turnstile أصغر قليلاً على الموبايل ليتناسب مع الفورم */
+  .turnstile-wrapper .cf-turnstile {
+    transform: scale(0.92);
+    transform-origin: center;
+  }
+}
